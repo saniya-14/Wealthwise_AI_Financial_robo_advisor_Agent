@@ -8,9 +8,8 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import accuracy_score
 from datetime import datetime, timedelta
 
-# ==========================================
 # 1. CONFIGURATION & STYLING
-# ==========================================
+
 st.set_page_config(
     page_title="WealthWise - AI Financial Robo-Advisor",
     page_icon="📈",
@@ -85,9 +84,8 @@ st.markdown("""
     </style>
 """, unsafe_allow_html=True)
 
-# ==========================================
 # 2. DATA LOADING & PROCESSING
-# ==========================================
+
 @st.cache_data
 def load_nifty50_data():
     """
@@ -179,9 +177,9 @@ def train_market_prediction_model(df):
     accuracy = accuracy_score(y_test, model.predict(X_test))
 
     return model, accuracy
-# ==========================================
+
 # 3. RISK PROFILING ENGINE
-# ==========================================
+
 def calculate_risk_score(answers):
     """Calculate user's risk score based on questionnaire"""
     score = 0
@@ -251,9 +249,9 @@ def get_risk_profile(score):
     else:
         return "Aggressive", "You want maximum growth and can handle significant market swings."
 
-# ==========================================
+
 # 4. INVESTMENT RECOMMENDATION ENGINE
-# ==========================================
+
 def generate_investment_allocation(risk_profile, market_signal, investment_amount):
     """Generate personalized investment allocation"""
     profile, _ = risk_profile
@@ -346,9 +344,8 @@ def generate_recommendation_reasons(risk_profile, allocation, answers, market_da
     
     return reasons
 
-# ==========================================
 # 5. SIP & MUTUAL FUND PLANNER
-# ==========================================
+
 def calculate_sip_returns(monthly_investment, annual_return, years, inflation_rate=6):
     """Calculate SIP returns with inflation adjustment"""
     monthly_rate = annual_return / 12 / 100
@@ -413,9 +410,8 @@ def get_mutual_fund_recommendations(risk_profile, investment_horizon):
     
     return recommended
 
-# ==========================================
 # 6. UI COMPONENTS
-# ==========================================
+
 def show_questionnaire():
     """Display comprehensive client questionnaire"""
     st.header("📋 Personal Financial Assessment")
@@ -575,11 +571,8 @@ def show_recommendations(answers, df, model, accuracy, risk_score, risk_profile)
     years = 1 if answers['investment_horizon'].startswith("Short") else 3 if answers['investment_horizon'].startswith("Meidum") else 5 if answers['investment_horizon'].startswith("Long-term") else 10
     sip_returns=calculate_sip_returns(monthly_investment, 12, years)
 
-    
-    
-    # ==========================================
     # DISPLAY RESULTS
-    # ==========================================
+    
     st.markdown("---")
     st.header("📊 Your Personalized Investment Plan")
     
@@ -683,9 +676,9 @@ def show_recommendations(answers, df, model, accuracy, risk_score, risk_profile)
     allocation_df = pd.DataFrame(allocation_data)
     st.table(allocation_df)
     
-    # ==========================================
+   
     # REASONING SECTION
-    # ==========================================
+    
     st.markdown("---")
     st.header("📝 Why This Recommendation?")
     
@@ -698,9 +691,9 @@ def show_recommendations(answers, df, model, accuracy, risk_score, risk_profile)
         </div>
         """, unsafe_allow_html=True)
     
-    # ==========================================
+    
     # SIP PLANNER SECTION
-    # ==========================================
+    
     st.markdown("---")
     st.header("💰 SIP Investment Planner")
     
@@ -736,9 +729,9 @@ def show_recommendations(answers, df, model, accuracy, risk_score, risk_profile)
         )
         st.plotly_chart(fig_sip, use_container_width=True)
     
-    # ==========================================
+    
     # MUTUAL FUND RECOMMENDATIONS
-    # ==========================================
+    
     st.markdown("---")
     st.header("🏆 Recommended Mutual Funds")
     st.markdown(f"<p style='color: #666;'>Based on your {risk_profile[0]} risk profile and {answers['investment_horizon']} horizon</p>", unsafe_allow_html=True)
@@ -752,9 +745,9 @@ def show_recommendations(answers, df, model, accuracy, risk_score, risk_profile)
         </div>
         """, unsafe_allow_html=True)
     
-    # ==========================================
+    
     # ACTION PLAN
-    # ==========================================
+    
     st.markdown("---")
     st.header("✅ Your Action Plan")
     
@@ -790,9 +783,9 @@ def get_recommended_vehicles(asset_class, risk_profile):
     }
     return vehicles.get(asset_class, "Various Options")
 
-# ==========================================
+
 # 7. MAIN APPLICATION
-# ==========================================
+
 def main():
     # Header
     st.markdown("""
